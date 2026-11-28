@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphRAG Scholar Explorer</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #d9d9d4;
+    --edge: #b9b9b2; --hl: #d9480f;
+    --author: #3b6fb6; --institution: #7a5195; --method: #2f9e44; --dataset: #e8590c; --task: #0c8599; --paper: #9a9a92;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161615; --panel: #1f1f1d; --text: #ececea; --muted: #a2a29b; --line: #34342f;
+      --edge: #4a4a44; --hl: #ff8a4c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161615; --panel: #1f1f1d; --text: #ececea; --muted: #a2a29b; --line: #34342f;
+    --edge: #4a4a44; --hl: #ff8a4c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; }
+  header form { display: flex; gap: 6px; flex: 1 1 420px; }
+  input[type=text], select, button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  input[type=text] { flex: 1; min-width: 0; }
+  button { cursor: pointer; }
+  main { display: grid; grid-template-columns: 1fr 340px; height: calc(100vh - 54px); }
+  #graph { width: 100%; height: 100%; display: block; }
+  aside { border-left: 1px solid var(--line); background: var(--panel); padding: 12px 14px; overflow: auto; }
+  aside h2 { font-size: 14px; margin: 14px 0 6px; }
+  .muted { color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; margin: 0 10px 4px 0; font-size: 12px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .answer { font-size: 15px; font-weight: 600; }
+  ul { padding-left: 18px; margin: 4px 0; }
+  li { margin: 2px 0; }
+  code { font-size: 12px; }
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 60vh auto; height: auto; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>GraphRAG Scholar</h1>
+  <form id="ask">
+    <input id="q" type="text" placeholder="Ask a multi-hop question..." value="Where do the creators of the dataset on which LatticeRAG was evaluated work?">
+    <select id="mode"><option>hybrid</option><option>graph</option><option>vector</option><option>auto</option></select>
+    <button type="submit">Ask</button>
+  </form>
+  <label class="muted"><input type="checkbox" id="papers"> show papers</label>
+  <select id="colorBy"><option value="type">colour: type</option><option value="community">colour: community</option></select>
+  <label class="muted" title="Load a graph JSON exported with: graphrag export"><input type="file" id="file" accept=".json" style="width:170px"></label>
+</header>
+<main>
+  <svg id="graph" role="img" aria-label="Knowledge graph"></svg>
+  <aside>
+    <div class="legend" id="legend"></div>
+    <div id="result" class="muted">Click a node to inspect it, or ask a question to highlight its evidence paths.</div>
+    <div id="detail"></div>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const TYPES = ["Author", "Institution", "Method", "Dataset", "Task", "Paper"];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const typeColor = t => css("--" + t.toLowerCase()) || "#888";
+const commColor = d3.scaleOrdinal(d3.schemeTableau10);
+let data = null, sim = null, highlighted = new Set();
+
+document.getElementById("legend").innerHTML = TYPES.map(t => `<span><i style="background:${typeColor(t)}"></i>${t}</span>`).join("");
+
+async function load() {
+  try {
+    const r = await fetch("graph/export");
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+    render();
+  } catch (e) {
+    document.getElementById("result").textContent = "Could not reach the API; load an exported graph JSON with the file picker.";
+  }
+}
+
+function render() {
+  if (!data) return;
+  const showPapers = document.getElementById("papers").checked;
+  const colorBy = document.getElementById("colorBy").value;
+  const nodes = data.nodes.filter(n => showPapers || n.type !== "Paper").map(n => ({...n}));
+  const ids = new Set(nodes.map(n => n.id));
+  const links = data.links.filter(l => ids.has(l.source.id || l.source) && ids.has(l.target.id || l.target))
+    .filter(l => showPapers || l.relation !== "MENTIONS")
+    .map(l => ({...l, source: l.source.id || l.source, target: l.target.id || l.target}));
+  const svg = d3.select("#graph"); svg.selectAll("*").remove();
+  const {width, height} = svg.node().getBoundingClientRect();
+  const g = svg.append("g");
+  svg.call(d3.zoom().scaleExtent([0.2, 4]).on("zoom", e => g.attr("transform", e.transform)));
+  if (sim) sim.stop();
+  sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(d => d.id).distance(l => l.relation === "MENTIONS" ? 90 : 60))
+    .force("charge", d3.forceManyBody().strength(-160))
+    .force("center", d3.forceCenter(width / 2, height / 2))
+    .force("collide", d3.forceCollide(14));
+  const link = g.append("g").selectAll("line").data(links).join("line")
+    .attr("stroke", css("--edge")).attr("stroke-width", 1).attr("class", "edge");
+  link.append("title").text(d => `${d.relation} [${d.papers.join(", ")}]`);
+  const node = g.append("g").selectAll("g").data(nodes).join("g").style("cursor", "pointer")
+    .call(d3.drag().on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }))
+    .on("click", (e, d) => inspect(d.name));
+  node.append("circle").attr("r", d => 5 + Math.sqrt(d.degree || 1) * 1.6)
+    .attr("fill", d => colorBy === "community" && d.community != null ? commColor(d.community) : typeColor(d.type))
+    .attr("stroke", d => highlighted.has(d.name) ? css("--hl") : css("--panel"))
+    .attr("stroke-width", d => highlighted.has(d.name) ? 3 : 1.5);
+  node.append("text").text(d => d.type === "Paper" ? d.name : d.name).attr("x", 9).attr("y", 4)
+    .attr("font-size", 11).attr("fill", css("--text")).attr("opacity", d => highlighted.size && !highlighted.has(d.name) ? 0.35 : 1);
+  link.attr("stroke", d => highlighted.has(nameOf(d.source, nodes)) && highlighted.has(nameOf(d.target, nodes)) ? css("--hl") : css("--edge"))
+    .attr("stroke-width", d => highlighted.has(nameOf(d.source, nodes)) && highlighted.has(nameOf(d.target, nodes)) ? 2.5 : 1);
+  sim.on("tick", () => {
+    link.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    node.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+const nameOf = (ref, nodes) => (typeof ref === "object" ? ref : nodes.find(n => n.id === ref) || {}).name;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+async function inspect(name) {
+  const r = await fetch("graph/entity/" + encodeURIComponent(name));
+  if (!r.ok) return;
+  const v = await r.json();
+  const rels = v.relations.filter(x => x.relation !== "MENTIONS").slice(0, 40)
+    .map(x => `<li>${x.direction === "out" ? "&rarr;" : "&larr;"} <code>${esc(x.relation)}</code> ${esc(x.node.name)} <span class="muted">[${x.papers.join(", ")}]</span></li>`).join("");
+  document.getElementById("detail").innerHTML = `<h2>${esc(v.name)} <span class="muted">(${esc(v.type)})</span></h2>
+    <div class="muted">aliases: ${v.aliases.map(esc).join(", ")}<br>papers: ${v.papers.join(", ") || "-"}</div><ul>${rels}</ul>`;
+}
+
+document.getElementById("ask").addEventListener("submit", async e => {
+  e.preventDefault();
+  const res = document.getElementById("result");
+  res.textContent = "Thinking...";
+  try {
+    const r = await fetch("query", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question: document.getElementById("q").value, mode: document.getElementById("mode").value})});
+    const a = await r.json();
+    if (!r.ok) throw new Error(JSON.stringify(a.detail));
+    highlighted = new Set(a.retrieval.paths.slice(0, 4).flatMap(p => p.nodes));
+    res.innerHTML = `<div class="answer">${esc(a.answer)}</div>
+      <div class="muted">citations: ${a.citations.join(", ") || "-"} | route: ${a.route} (${a.hop_type}-hop) | retries: ${a.retries}</div>
+      <p>${esc(a.reasoning)}</p>
+      ${a.retrieval.paths.length ? "<h2>Evidence paths</h2><ul>" + a.retrieval.paths.slice(0, 4).map(p => `<li>${esc(pathText(p))}</li>`).join("") + "</ul>" : ""}
+      <h2>Node timings</h2><ul>${a.timings_ms.map(t => `<li>${t.node}: ${t.ms.toFixed(1)} ms</li>`).join("")}</ul>`;
+    render();
+  } catch (err) { res.textContent = "Query failed: " + err.message; }
+});
+function pathText(p) {
+  let s = p.nodes[0];
+  p.relations.forEach((r, i) => { s += r.endsWith(">") ? ` -[${r.slice(0, -1)}]-> ` : ` <-[${r.slice(1)}]- `; s += p.nodes[i + 1]; });
+  return s + `  [${p.papers.join(", ")}]`;
+}
+document.getElementById("papers").addEventListener("change", render);
+document.getElementById("colorBy").addEventListener("change", render);
+document.getElementById("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  data = JSON.parse(await f.text()); render();
+});
+window.addEventListener("resize", () => render());
+load();
+</script>
+</body>
+</html>

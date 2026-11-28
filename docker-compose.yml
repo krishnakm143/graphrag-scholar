@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GRAPHRAG_DATA_DIR: /app/data
+
+  # Optional graph database: `docker compose --profile neo4j up -d`, then `make neo4j-load`.
+  neo4j:
+    image: neo4j:5.20-community
+    profiles: ["neo4j"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/graphrag-dev}
+      NEO4J_PLUGINS: '["apoc"]'
+    volumes:
+      - neo4j-data:/data
+      - ./reports:/import:ro
+
+volumes:
+  neo4j-data:

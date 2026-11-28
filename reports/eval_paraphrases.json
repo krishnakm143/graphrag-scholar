@@ -1,0 +1,508 @@
+{
+  "llm_mode": "offline-heuristic",
+  "n_questions": 6,
+  "summary": {
+    "vector": {
+      "all": {
+        "n": 6,
+        "accuracy": 0.167,
+        "recall@3": 0.667,
+        "recall@5": 0.833,
+        "cite_prec": 0.667,
+        "retry_rate": 0.0,
+        "p50_ms": 14.6
+      },
+      "single-hop": {
+        "n": 0,
+        "accuracy": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "cite_prec": 0.0,
+        "retry_rate": 0.0,
+        "p50_ms": 0.0
+      },
+      "multi-hop": {
+        "n": 6,
+        "accuracy": 0.167,
+        "recall@3": 0.667,
+        "recall@5": 0.833,
+        "cite_prec": 0.667,
+        "retry_rate": 0.0,
+        "p50_ms": 14.6
+      },
+      "2-hop": {
+        "n": 3,
+        "accuracy": 0.0,
+        "recall@3": 0.667,
+        "recall@5": 0.667,
+        "cite_prec": 1.0,
+        "retry_rate": 0.0,
+        "p50_ms": 14.6
+      },
+      "3-hop": {
+        "n": 3,
+        "accuracy": 0.333,
+        "recall@3": 0.667,
+        "recall@5": 1.0,
+        "cite_prec": 0.333,
+        "retry_rate": 0.0,
+        "p50_ms": 14.3
+      }
+    },
+    "graph": {
+      "all": {
+        "n": 6,
+        "accuracy": 0.333,
+        "recall@3": 0.833,
+        "recall@5": 0.833,
+        "cite_prec": 1.0,
+        "retry_rate": 0.333,
+        "p50_ms": 3.7
+      },
+      "single-hop": {
+        "n": 0,
+        "accuracy": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "cite_prec": 0.0,
+        "retry_rate": 0.0,
+        "p50_ms": 0.0
+      },
+      "multi-hop": {
+        "n": 6,
+        "accuracy": 0.333,
+        "recall@3": 0.833,
+        "recall@5": 0.833,
+        "cite_prec": 1.0,
+        "retry_rate": 0.333,
+        "p50_ms": 3.7
+      },
+      "2-hop": {
+        "n": 3,
+        "accuracy": 0.0,
+        "recall@3": 0.833,
+        "recall@5": 0.833,
+        "cite_prec": 1.0,
+        "retry_rate": 0.0,
+        "p50_ms": 2.5
+      },
+      "3-hop": {
+        "n": 3,
+        "accuracy": 0.667,
+        "recall@3": 0.833,
+        "recall@5": 0.833,
+        "cite_prec": 1.0,
+        "retry_rate": 0.667,
+        "p50_ms": 3.7
+      }
+    },
+    "hybrid": {
+      "all": {
+        "n": 6,
+        "accuracy": 0.333,
+        "recall@3": 0.917,
+        "recall@5": 1.0,
+        "cite_prec": 1.0,
+        "retry_rate": 0.333,
+        "p50_ms": 8.4
+      },
+      "single-hop": {
+        "n": 0,
+        "accuracy": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "cite_prec": 0.0,
+        "retry_rate": 0.0,
+        "p50_ms": 0.0
+      },
+      "multi-hop": {
+        "n": 6,
+        "accuracy": 0.333,
+        "recall@3": 0.917,
+        "recall@5": 1.0,
+        "cite_prec": 1.0,
+        "retry_rate": 0.333,
+        "p50_ms": 8.4
+      },
+      "2-hop": {
+        "n": 3,
+        "accuracy": 0.0,
+        "recall@3": 0.833,
+        "recall@5": 1.0,
+        "cite_prec": 1.0,
+        "retry_rate": 0.0,
+        "p50_ms": 7.9
+      },
+      "3-hop": {
+        "n": 3,
+        "accuracy": 0.667,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "cite_prec": 1.0,
+        "retry_rate": 0.667,
+        "p50_ms": 8.5
+      }
+    },
+    "auto": {
+      "all": {
+        "n": 6,
+        "accuracy": 0.333,
+        "recall@3": 0.75,
+        "recall@5": 0.833,
+        "cite_prec": 0.833,
+        "retry_rate": 0.167,
+        "p50_ms": 6.0
+      },
+      "single-hop": {
+        "n": 0,
+        "accuracy": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "cite_prec": 0.0,
+        "retry_rate": 0.0,
+        "p50_ms": 0.0
+      },
+      "multi-hop": {
+        "n": 6,
+        "accuracy": 0.333,
+        "recall@3": 0.75,
+        "recall@5": 0.833,
+        "cite_prec": 0.833,
+        "retry_rate": 0.167,
+        "p50_ms": 6.0
+      },
+      "2-hop": {
+        "n": 3,
+        "accuracy": 0.0,
+        "recall@3": 0.667,
+        "recall@5": 0.667,
+        "cite_prec": 1.0,
+        "retry_rate": 0.0,
+        "p50_ms": 5.9
+      },
+      "3-hop": {
+        "n": 3,
+        "accuracy": 0.667,
+        "recall@3": 0.833,
+        "recall@5": 1.0,
+        "cite_prec": 0.667,
+        "retry_rate": 0.333,
+        "p50_ms": 6.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "mode": "vector",
+      "route": "vector",
+      "hops": 3,
+      "answer": "University of Northmere",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "cite_prec": 0.0,
+      "retries": 0,
+      "ms": 21.098633999827143
+    },
+    {
+      "id": "R02",
+      "mode": "vector",
+      "route": "vector",
+      "hops": 2,
+      "answer": "SciHopQA",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 10.610769999857439
+    },
+    {
+      "id": "R03",
+      "mode": "vector",
+      "route": "vector",
+      "hops": 3,
+      "answer": "Halden Research Laboratory",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 14.310692999970342
+    },
+    {
+      "id": "R04",
+      "mode": "vector",
+      "route": "vector",
+      "hops": 2,
+      "answer": "GlyphBERT and TableScholar",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 14.56833500014909
+    },
+    {
+      "id": "R05",
+      "mode": "vector",
+      "route": "vector",
+      "hops": 2,
+      "answer": "GlyphBERT and MedLinkQA",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 22.01513599993632
+    },
+    {
+      "id": "R06",
+      "mode": "vector",
+      "route": "vector",
+      "hops": 3,
+      "answer": "Vesper outperforms MERIDIAN on chains longer than three hops, while MERIDIAN is more robust to paraphrased claims.",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "cite_prec": 0.0,
+      "retries": 0,
+      "ms": 14.079108999794698
+    },
+    {
+      "id": "R01",
+      "mode": "graph",
+      "route": "graph",
+      "hops": 3,
+      "answer": "Ardent Labs",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 6.997055999818258
+    },
+    {
+      "id": "R02",
+      "mode": "graph",
+      "route": "graph",
+      "hops": 2,
+      "answer": "CascadeKG and Clara Montenegro and HELIX",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 7.1393690000149945
+    },
+    {
+      "id": "R03",
+      "mode": "graph",
+      "route": "graph",
+      "hops": 3,
+      "answer": "Ardent Labs and Halden Research Laboratory",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 1,
+      "ms": 3.68034000030093
+    },
+    {
+      "id": "R04",
+      "mode": "graph",
+      "route": "graph",
+      "hops": 2,
+      "answer": "TableScholar",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 2.5244969997402222
+    },
+    {
+      "id": "R05",
+      "mode": "graph",
+      "route": "graph",
+      "hops": 2,
+      "answer": "MedLinkQA",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 2.4587519997112395
+    },
+    {
+      "id": "R06",
+      "mode": "graph",
+      "route": "graph",
+      "hops": 3,
+      "answer": "Marisol Institute for Data Science",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 1,
+      "ms": 3.5354650003682764
+    },
+    {
+      "id": "R01",
+      "mode": "hybrid",
+      "route": "hybrid",
+      "hops": 3,
+      "answer": "Ardent Labs",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 8.295846999772039
+    },
+    {
+      "id": "R02",
+      "mode": "hybrid",
+      "route": "hybrid",
+      "hops": 2,
+      "answer": "SciHopQA and CascadeKG and HELIX",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 8.362031000160641
+    },
+    {
+      "id": "R03",
+      "mode": "hybrid",
+      "route": "hybrid",
+      "hops": 3,
+      "answer": "Halden Research Laboratory",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 1,
+      "ms": 8.508467999945424
+    },
+    {
+      "id": "R04",
+      "mode": "hybrid",
+      "route": "hybrid",
+      "hops": 2,
+      "answer": "TableScholar",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 7.873535999806336
+    },
+    {
+      "id": "R05",
+      "mode": "hybrid",
+      "route": "hybrid",
+      "hops": 2,
+      "answer": "MedLinkQA",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 7.204800000181422
+    },
+    {
+      "id": "R06",
+      "mode": "hybrid",
+      "route": "hybrid",
+      "hops": 3,
+      "answer": "Marisol Institute for Data Science",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 1,
+      "ms": 8.974300999852858
+    },
+    {
+      "id": "R01",
+      "mode": "auto",
+      "route": "vector",
+      "hops": 3,
+      "answer": "University of Northmere",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "cite_prec": 0.0,
+      "retries": 0,
+      "ms": 6.022016999850166
+    },
+    {
+      "id": "R02",
+      "mode": "auto",
+      "route": "vector",
+      "hops": 2,
+      "answer": "SciHopQA",
+      "correct": false,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 5.8459599999878264
+    },
+    {
+      "id": "R03",
+      "mode": "auto",
+      "route": "vector",
+      "hops": 3,
+      "answer": "Halden Research Laboratory",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 5.701096999928268
+    },
+    {
+      "id": "R04",
+      "mode": "auto",
+      "route": "vector",
+      "hops": 2,
+      "answer": "GlyphBERT and TableScholar",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 6.168193000121391
+    },
+    {
+      "id": "R05",
+      "mode": "auto",
+      "route": "vector",
+      "hops": 2,
+      "answer": "GlyphBERT and MedLinkQA",
+      "correct": false,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "cite_prec": 1.0,
+      "retries": 0,
+      "ms": 5.864935999852605
+    },
+    {
+      "id": "R06",
+      "mode": "auto",
+      "route": "hybrid",
+      "hops": 3,
+      "answer": "Marisol Institute for Data Science",
+      "correct": true,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "cite_prec": 1.0,
+      "retries": 1,
+      "ms": 11.012818999915908
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Controlled vocabulary used by the rule-based (offline) extractor.
+# Authors and institutions are NOT listed here: they are parsed open-vocabulary from
+# the "Authors:" line of each paper and reconciled by entity resolution.
+# Surface variants (case, hyphens, spacing) are handled by key normalisation,
+# so aliases are only needed for genuinely different strings.
+Method:
+  - name: HELIX
+  - name: TERN
+  - name: PathWeaver
+  - name: LatticeRAG
+  - name: QuillNet
+  - name: Borealis
+  - name: MERIDIAN
+  - name: CascadeKG
+  - name: StrataNet
+  - name: KilnFormer
+  - name: Osprey
+  - name: NimbusRank
+  - name: Thimble
+  - name: Vesper
+  - name: GlyphBERT
+Dataset:
+  - name: SciHopQA
+  - name: CiteGraph-1M
+    aliases: [CiteGraph]
+  - name: PaperTrail
+  - name: MedLinkQA
+  - name: ChemReason
+  - name: LexiCite
+  - name: OrbitQA
+  - name: TableScholar
+Task:
+  - name: multi-hop question answering
+    aliases: [multi-hop QA, multi-hop reasoning]
+  - name: citation recommendation
+  - name: entity linking
+  - name: scientific claim verification
+    aliases: [claim verification]
+  - name: table-to-text generation
+  - name: document retrieval
+  - name: relation extraction
+  - name: summarization
+    aliases: [multi-document summarization]

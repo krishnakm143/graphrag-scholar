@@ -1,0 +1,32 @@
+# Robustness probe: multi-hop questions deliberately phrased OUTSIDE the offline planner's
+# keyword vocabulary (no "evaluated", "created", "proposed" ...). Not used for tuning.
+- id: R01
+  question: LatticeRAG reports results on a biomedical benchmark. Which college assembled that benchmark?
+  hops: 3
+  answers: [Tamsin College]
+  support: [P07, P08]
+- id: R02
+  question: Whose benchmark did PathWeaver report its exact-match gains on?
+  hops: 2
+  answers: [Rafael Duarte, Sofia Lindqvist]
+  support: [P05, P02]
+- id: R03
+  question: Which lab employs the people behind the system that StrataNet beats?
+  hops: 3
+  answers: [Halden Research Laboratory, Ardent Labs]
+  support: [P17, P13]
+- id: R04
+  question: Name the researchers responsible for the corpus that Osprey was tested with.
+  hops: 2
+  answers: [Elena Petrova, Hana Kowalczyk]
+  support: [P20, P19]
+- id: R05
+  question: What problem is the benchmark behind Thimble's experiments meant for?
+  hops: 2
+  answers: [entity linking]
+  support: [P22, P08]
+- id: R06
+  question: MERIDIAN's experiments use a claims dataset; at which organisation was it compiled?
+  hops: 3
+  answers: [Marisol Institute for Data Science]
+  support: [P14, P06]

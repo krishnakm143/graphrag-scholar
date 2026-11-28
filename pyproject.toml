@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "graphrag-scholar"
+version = "0.1.0"
+description = "Knowledge-graph RAG for multi-hop questions over research papers"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Udit Mishra" }]
+requires-python = ">=3.11"
+keywords = ["graphrag", "rag", "knowledge-graph", "langgraph", "llm", "entity-resolution"]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Framework :: FastAPI",
+]
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "pydantic>=2.6",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "pyyaml>=6.0",
+  "langgraph>=0.2",
+  "anthropic>=0.40",
+  "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://github.com/krishnakm143/graphrag-scholar"
+Repository = "https://github.com/krishnakm143/graphrag-scholar"
+Issues = "https://github.com/krishnakm143/graphrag-scholar/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "httpx>=0.27"]
+neo4j = ["neo4j>=5.14"]
+
+[project.scripts]
+graphrag = "graphrag.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/graphrag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008", "E501"]  # line length is left to `ruff format`

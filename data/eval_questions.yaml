@@ -1,0 +1,128 @@
+# Hand-written evaluation set. `answers` = acceptable gold answers (any one counts),
+# `support` = gold supporting papers (all needed to justify the answer).
+# hops = length of the shortest reasoning chain in the knowledge graph.
+- id: Q01
+  question: Which institution is Lena Okafor affiliated with?
+  hops: 1
+  answers: [Kestrel Institute of Technology]
+  support: [P01, P15]
+- id: Q02
+  question: Who proposed the PathWeaver method?
+  hops: 1
+  answers: [Kenji Tanaka, Clara Montenegro]
+  support: [P05]
+- id: Q03
+  question: On which dataset was Osprey evaluated?
+  hops: 1
+  answers: [TableScholar]
+  support: [P20]
+- id: Q04
+  question: Who created the MedLinkQA dataset?
+  hops: 1
+  answers: [Hana Kowalczyk, Aiko Mori]
+  support: [P08]
+- id: Q05
+  question: Which task does CascadeKG address?
+  hops: 1
+  answers: [relation extraction]
+  support: [P15]
+- id: Q06
+  question: Which method does NimbusRank extend?
+  hops: 1
+  answers: [PathWeaver]
+  support: [P21]
+- id: Q07
+  question: Which encoder does Thimble build on?
+  hops: 1
+  answers: [GlyphBERT]
+  support: [P22]
+- id: Q08
+  question: Which method does Vesper outperform?
+  hops: 1
+  answers: [MERIDIAN]
+  support: [P23, P29]
+- id: Q09
+  question: Which dataset did Elena Petrova and Hana Kowalczyk create together?
+  hops: 1
+  answers: [TableScholar]
+  support: [P19]
+- id: Q10
+  question: Who created the dataset on which LatticeRAG was evaluated?
+  hops: 2
+  answers: [Hana Kowalczyk, Aiko Mori]
+  support: [P07, P08]
+- id: Q11
+  question: Which task is the dataset that Thimble was evaluated on designed for?
+  hops: 2
+  answers: [entity linking]
+  support: [P22, P08]
+- id: Q12
+  question: Who created the dataset that PathWeaver was evaluated on?
+  hops: 2
+  answers: [Rafael Duarte, Sofia Lindqvist]
+  support: [P05, P02]
+- id: Q13
+  question: Who created the dataset that CascadeKG was evaluated on?
+  hops: 2
+  answers: [Grace Whitfield, Rafael Duarte]
+  support: [P15, P10]
+- id: Q14
+  question: Which encoder is extended by both HELIX and Osprey?
+  hops: 2
+  answers: [GlyphBERT]
+  support: [P01, P20]
+- id: Q15
+  question: Which method that outperforms TERN was proposed by a researcher at Halden Research Laboratory?
+  hops: 2
+  answers: [Borealis]
+  support: [P13]
+- id: Q16
+  question: Which dataset created at the University of Northmere was used to evaluate PathWeaver?
+  hops: 2
+  answers: [SciHopQA]
+  support: [P02, P05]
+- id: Q17
+  question: Which method extended by MERIDIAN was evaluated on PaperTrail?
+  hops: 2
+  answers: [HELIX]
+  support: [P14, P01]
+- id: Q18
+  question: Which institution created the dataset that MERIDIAN was evaluated on?
+  hops: 3
+  answers: [Marisol Institute for Data Science]
+  support: [P14, P06]
+- id: Q19
+  question: Which institution are the researchers who proposed the method that NimbusRank extends affiliated with?
+  hops: 3
+  answers: [Vireo Polytechnic University]
+  support: [P21, P05]
+- id: Q20
+  question: Which institution is the creator of the dataset that Osprey was evaluated on affiliated with?
+  hops: 3
+  answers: [Marisol Institute for Data Science, Tamsin College]
+  support: [P20, P19]
+- id: Q21
+  question: Where do the creators of the dataset on which LatticeRAG was evaluated work?
+  hops: 3
+  answers: [Tamsin College]
+  support: [P07, P08]
+- id: Q22
+  question: Which dataset was created by the authors of the method that NimbusRank outperforms?
+  hops: 3
+  answers: [OrbitQA]
+  support: [P21, P07, P16]
+- id: Q23
+  question: Which institution is home to the researchers who proposed the method that StrataNet outperforms?
+  hops: 3
+  answers: [Halden Research Laboratory, Ardent Labs]
+  support: [P17, P13]
+- id: Q24
+  question: Which institution created the dataset that Thimble was evaluated on?
+  hops: 3
+  answers: [Tamsin College]
+  support: [P22, P08]
+- id: Q25
+  question: Who proposed the method that was evaluated on the dataset created by Elena Petrova and Hana Kowalczyk?
+  hops: 3
+  answers: [Ibrahim Sall, Sofia Lindqvist]
+  support: [P19, P20]

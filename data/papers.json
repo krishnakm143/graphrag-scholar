@@ -1,0 +1,332 @@
+[
+  {
+    "id": "P01",
+    "title": "HELIX: Hierarchical Retrieval for Cross-document Reasoning over Scientific Papers",
+    "year": 2023,
+    "venue": "Proceedings of SciReason 2023",
+    "authors": [
+      {"name": "Lena Okafor", "affiliation": "Kestrel Institute of Technology"},
+      {"name": "Mateo Ruiz", "affiliation": "Kestrel Institute of Technology"}
+    ],
+    "abstract": "Answering questions that span several papers requires connecting entities across documents. We propose HELIX, a hierarchical retriever that builds a document-entity hierarchy and reasons over it for multi-hop question answering. HELIX builds on the GlyphBERT encoder to embed entity mentions. We evaluate HELIX on SciHopQA and PaperTrail, where it improves answer F1 by 6.1 and 4.3 points respectively. HELIX outperforms TERN and other dense retrievers, particularly on questions requiring three or more hops."
+  },
+  {
+    "id": "P02",
+    "title": "SciHopQA: A Benchmark for Multi-hop Questions over Scientific Literature",
+    "year": 2022,
+    "venue": "Datasets Track, SciReason 2022",
+    "authors": [
+      {"name": "Rafael Duarte", "affiliation": "University of Northmere"},
+      {"name": "Sofia Lindqvist", "affiliation": "University of Northmere"}
+    ],
+    "abstract": "Existing scientific QA benchmarks rarely require combining evidence from more than one paper. We introduce SciHopQA, a dataset of 12,400 questions for multi-hop question answering over computer science abstracts, where every question requires two to four reasoning hops across distinct papers. Questions were written by domain experts and validated against a citation graph. We benchmark TERN and a BM25 baseline on SciHopQA and find that both fall more than 30 points short of human performance, highlighting substantial headroom."
+  },
+  {
+    "id": "P03",
+    "title": "TERN: Dense Retrieval with Term-Expanded Negatives",
+    "year": 2021,
+    "venue": "Journal of Scholarly Information Retrieval",
+    "authors": [
+      {"name": "Priya Raman", "affiliation": "Corran AI Institute"},
+      {"name": "Ibrahim Sall", "affiliation": "Corran AI Institute"}
+    ],
+    "abstract": "Dense retrievers are sensitive to the quality of their negative examples. We present TERN, a dense retrieval model trained with term-expanded hard negatives mined from scientific text. TERN targets document retrieval for long technical articles. Experiments on CiteGraph-1M show that TERN improves recall@100 by 9% over sparse baselines while remaining efficient at inference time."
+  },
+  {
+    "id": "P04",
+    "title": "CiteGraph-1M: A Million-edge Citation Graph with Intent Annotations",
+    "year": 2021,
+    "venue": "Datasets Track, SciKDD 2021",
+    "authors": [
+      {"name": "Mei Tanaka", "affiliation": "Halden Research Laboratory"},
+      {"name": "Yusuf Demir", "affiliation": "Halden Research Laboratory"}
+    ],
+    "abstract": "We release CiteGraph-1M, a citation graph with one million edges linking 210,000 papers, annotated with citation intents and section-level contexts. CiteGraph-1M is designed for citation recommendation and supports both inductive and transductive evaluation protocols. We describe the construction pipeline, report inter-annotator agreement of 0.81, and provide reference splits to encourage reproducible comparisons."
+  },
+  {
+    "id": "P05",
+    "title": "PathWeaver: Learning to Rank Reasoning Paths in Scholarly Knowledge Graphs",
+    "year": 2023,
+    "venue": "Proceedings of SciKDD 2023",
+    "authors": [
+      {"name": "Kenji Tanaka", "affiliation": "Vireo Polytechnic University"},
+      {"name": "Clara Montenegro", "affiliation": "Vireo Polytechnic University"}
+    ],
+    "abstract": "Knowledge-graph question answering systems often enumerate many candidate reasoning paths but rank them poorly. We propose PathWeaver, a learning-to-rank model that scores reasoning paths using relation-aware attention. PathWeaver extends CascadeKG graphs with learned path features and is trained for multi-hop question answering. We evaluate PathWeaver on SciHop-QA, where it outperforms HELIX by 3.2 exact-match points with a fraction of the retrieval budget."
+  },
+  {
+    "id": "P06",
+    "title": "PaperTrail: Tracing Scientific Claims Across Citation Chains",
+    "year": 2022,
+    "venue": "Datasets Track, SciReason 2022",
+    "authors": [
+      {"name": "Elena Petrova", "affiliation": "Marisol Institute for Data Science"},
+      {"name": "Tomasz Wierzbicki", "affiliation": "Marisol Institute for Data Science"}
+    ],
+    "abstract": "Scientific claims are frequently restated, and sometimes distorted, as they propagate through citations. We construct PaperTrail, a dataset of 3,900 claims paired with the citation chains through which they were transmitted, targeting scientific claim verification. Each claim is annotated with supporting, refuting, or insufficient evidence at every hop. Baseline experiments reveal that verification accuracy drops sharply as chains grow longer."
+  },
+  {
+    "id": "P07",
+    "title": "LatticeRAG: Retrieval-Augmented Generation over Lattice-structured Indexes",
+    "year": 2024,
+    "venue": "Proceedings of SciReason 2024",
+    "authors": [
+      {"name": "Daniel Achterberg", "affiliation": "Ardent Labs"},
+      {"name": "Jonas Brandt", "affiliation": "Ardent Labs"}
+    ],
+    "abstract": "Retrieval-augmented generation pipelines typically retrieve flat lists of passages. We introduce LatticeRAG, which organises a corpus into a lattice of overlapping topical clusters and retrieves along lattice edges, aimed at multi-hop question answering in the biomedical domain. We evaluate LatticeRAG on MedLinkQA and report a 5.4 point gain in answer accuracy. LatticeRAG outperforms TERN while issuing fewer retrieval calls."
+  },
+  {
+    "id": "P08",
+    "title": "MedLinkQA: Biomedical Questions that Hinge on Resolving Ambiguous Mentions",
+    "year": 2022,
+    "venue": "Workshop on Biomedical Text Mining 2022",
+    "authors": [
+      {"name": "Hana Kowalczyk", "affiliation": "Tamsin College"},
+      {"name": "Aiko Mori", "affiliation": "Tamsin College"}
+    ],
+    "abstract": "Biomedical questions often hinge on correctly resolving ambiguous mentions of genes, drugs, and diseases. We curate MedLinkQA, a dataset of 8,700 questions in which answering requires entity linking to a biomedical ontology before retrieval. Questions were drawn from clinical literature reviews and verified by two annotators. We find that retrieval errors are dominated by linking failures, motivating joint models."
+  },
+  {
+    "id": "P09",
+    "title": "GlyphBERT: Character-aware Encoders for Scientific Text",
+    "year": 2020,
+    "venue": "Proceedings of SciNLP 2020",
+    "authors": [
+      {"name": "Amara Nwosu", "affiliation": "Kestrel Institute of Technology"},
+      {"name": "Grace Whitfield", "affiliation": "University of Northmere"}
+    ],
+    "abstract": "Scientific text contains chemical formulae, gene symbols, and notation that subword tokenisers fragment badly. We present GlyphBERT, a character-aware transformer encoder pretrained on 40 million scientific sentences. GlyphBERT is evaluated on LexiCite for relation extraction, where it achieves a new state of the art. Ablations show the character channel contributes most on rare symbols."
+  },
+  {
+    "id": "P10",
+    "title": "LexiCite: Fine-grained Relations in Citation Contexts",
+    "year": 2020,
+    "venue": "Datasets Track, SciNLP 2020",
+    "authors": [
+      {"name": "Grace Whitfield", "affiliation": "Univ. of Northmere"},
+      {"name": "R. Duarte", "affiliation": "Univ. of Northmere"}
+    ],
+    "abstract": "Citation sentences encode rich semantic relations between the citing and cited work. We introduce LexiCite, a corpus of 25,000 citation contexts annotated with fine-grained relation labels such as uses, extends and compares. LexiCite supports relation extraction from scholarly text and includes a held-out set from unseen venues. Strong baselines reach only 61 macro-F1, leaving considerable room for improvement."
+  },
+  {
+    "id": "P11",
+    "title": "QuillNet: Abstractive Overviews of Paper Clusters",
+    "year": 2023,
+    "venue": "Proceedings of SciNLP 2023",
+    "authors": [
+      {"name": "Sofia Lindqvist", "affiliation": "University of Northmere"},
+      {"name": "Ibrahim Sall", "affiliation": "Corran AI Institute"}
+    ],
+    "abstract": "Researchers entering a new area must digest dozens of related papers. We propose QuillNet, an abstractive model that writes a single coherent overview of a cluster of related papers, addressing multi-document summarization. QuillNet is evaluated on PaperTrail clusters and judged more faithful than extractive baselines by expert raters. We release code and generated overviews."
+  },
+  {
+    "id": "P12",
+    "title": "ChemReason: Multi-step Reasoning Problems from Chemistry Literature",
+    "year": 2023,
+    "venue": "Datasets Track, SciReason 2023",
+    "authors": [
+      {"name": "Yusuf Demir", "affiliation": "Halden Research Laboratory"},
+      {"name": "Clara Montenegro", "affiliation": "Vireo Polytechnic University"}
+    ],
+    "abstract": "Chemistry papers frequently require chaining reaction conditions, yields, and mechanisms reported in different sources. We introduce ChemReason, a benchmark of 5,100 multi-step reasoning problems extracted from chemistry literature, intended for multi-hop question answering. Each problem is linked to the source passages needed to solve it. Current retrieval-augmented systems solve fewer than half of the problems."
+  },
+  {
+    "id": "P13",
+    "title": "Borealis: Sparse-Dense Fusion for Scientific Search",
+    "year": 2022,
+    "venue": "Journal of Scholarly Information Retrieval",
+    "authors": [
+      {"name": "Mei Tanaka", "affiliation": "Halden Research Lab"},
+      {"name": "Jonas Brandt", "affiliation": "Ardent Labs"}
+    ],
+    "abstract": "Sparse and dense retrievers make complementary errors on scientific queries. We propose Borealis, a sparse-dense fusion retriever with a learned query-dependent mixing weight, designed for document retrieval in scientific search engines. On CiteGraph-1M, Borealis improves nDCG@10 by 4.8 points in our experiments. Borealis outperforms TERN on both head and tail queries."
+  },
+  {
+    "id": "P14",
+    "title": "MERIDIAN: Claim Verification with Evidence Graphs",
+    "year": 2023,
+    "venue": "Proceedings of SciReason 2023",
+    "authors": [
+      {"name": "Tomasz Wierzbicki", "affiliation": "Marisol Institue for Data Science"},
+      {"name": "Priya Raman", "affiliation": "Corran AI Institute"}
+    ],
+    "abstract": "Verifying a scientific claim often requires evidence scattered across several papers. We present MERIDIAN, which constructs an evidence graph over retrieved passages and performs scientific claim verification with graph attention. MERIDIAN extends HELIX by replacing entity hierarchies with claim-evidence edges. We evaluate MERIDIAN on PaperTrail and obtain a 7.0 point improvement in label accuracy."
+  },
+  {
+    "id": "P15",
+    "title": "CascadeKG: Incremental Knowledge Graph Construction from Abstracts",
+    "year": 2022,
+    "venue": "Proceedings of SciKDD 2022",
+    "authors": [
+      {"name": "L. Okafor", "affiliation": "Kestrel Inst. of Technology"},
+      {"name": "Amara Nwosu", "affiliation": "Kestrel Institute of Technology"}
+    ],
+    "abstract": "Knowledge graphs built from scientific literature quickly become stale. We propose CascadeKG, an incremental pipeline that updates a scholarly knowledge graph as new abstracts arrive, using relation extraction with confidence-aware merging. CascadeKG is evaluated on LexiCite, where it matches batch reconstruction quality at a fraction of the cost."
+  },
+  {
+    "id": "P16",
+    "title": "OrbitQA: Question Answering over Astrophysics Survey Papers",
+    "year": 2023,
+    "venue": "Datasets Track, SciReason 2023",
+    "authors": [
+      {"name": "Aiko Mori", "affiliation": "Tamsin College"},
+      {"name": "Daniel Achterberg", "affiliation": "Ardent Labs"}
+    ],
+    "abstract": "Astrophysics survey papers aggregate results from hundreds of observational studies. We present OrbitQA, a dataset of 6,300 questions over astrophysics survey papers that targets multi-hop question answering across survey sections and cited studies. Questions include numerical comparisons and temporal reasoning. Human performance is 89% while the best retrieval baseline reaches 52%."
+  },
+  {
+    "id": "P17",
+    "title": "StrataNet: Layered Graph Neural Networks for Citation Recommendation",
+    "year": 2022,
+    "venue": "Proceedings of SciKDD 2022",
+    "authors": [
+      {"name": "K. Tanaka", "affiliation": "Vireo Polytechnic Univ."},
+      {"name": "Yusuf Demir", "affiliation": "Halden Research Laboratory"}
+    ],
+    "abstract": "Citation graphs exhibit strong hierarchical structure across fields and subfields. We propose StrataNet, a layered graph neural network that propagates information within and across field strata for citation recommendation. StrataNet is evaluated on CiteGraph-1M and outperforms Borealis by 6.2 points in mean reciprocal rank."
+  },
+  {
+    "id": "P18",
+    "title": "KilnFormer: Long-context Transformers for Full-text Scientific QA",
+    "year": 2024,
+    "venue": "Proceedings of SciReason 2024",
+    "authors": [
+      {"name": "Priya Raman", "affiliation": "Corran AI Institute"},
+      {"name": "Mateo Ruiz", "affiliation": "Kestrel Institute of Technology"}
+    ],
+    "abstract": "Long scientific documents exceed the context windows of most readers used in question answering. We propose KilnFormer, a long-context transformer with section-aware sparse attention for full-text multi-hop question answering. We evaluate KilnFormer on OrbitQA and ChemReason. KilnFormer outperforms LatticeRAG on both benchmarks while using 40% less memory."
+  },
+  {
+    "id": "P19",
+    "title": "TableScholar: Aligning Result Tables with Their Descriptions",
+    "year": 2023,
+    "venue": "Datasets Track, SciNLP 2023",
+    "authors": [
+      {"name": "Elena Petrova", "affiliation": "Marisol Institute for Data Science"},
+      {"name": "Hana Kowalczyk", "affiliation": "Tamsin College"}
+    ],
+    "abstract": "Experimental results in papers are mostly reported in tables, yet few datasets pair tables with the prose that interprets them. We release TableScholar, a dataset of 14,000 result tables aligned with their descriptive paragraphs, supporting table-to-text generation. We report automatic and human evaluations of several generation baselines."
+  },
+  {
+    "id": "P20",
+    "title": "Osprey: Structured Decoding for Faithful Descriptions of Result Tables",
+    "year": 2024,
+    "venue": "Proceedings of SciNLP 2024",
+    "authors": [
+      {"name": "Ibrahim Sall", "affiliation": "Corran AI Institute"},
+      {"name": "Sofia Lindqvist", "affiliation": "University of Northmere"}
+    ],
+    "abstract": "Generated descriptions of result tables often hallucinate numbers. We propose Osprey, a structured decoding method that constrains generation to values present in the source table, improving faithfulness in table-to-text generation. Osprey is built on GlyphBERT representations of table cells. We evaluate Osprey on TableScholar, reducing numerical hallucinations by 58%."
+  },
+  {
+    "id": "P21",
+    "title": "NimbusRank: Graph-aware Reranking for Retrieval-augmented QA",
+    "year": 2024,
+    "venue": "Proceedings of SciReason 2024",
+    "authors": [
+      {"name": "Clara Montenegro", "affiliation": "Vireo Polytechnic University"},
+      {"name": "Rafael Duarte", "affiliation": "University of Northmere"}
+    ],
+    "abstract": "Retrieval-augmented QA systems benefit from reranking, but standard rerankers ignore links between passages. We propose NimbusRank, a graph-aware reranker for multi-hop question answering that scores passages jointly with their neighbours. NimbusRank extends PathWeaver from knowledge-graph paths to passage graphs. Experiments on MedLinkQA show that NimbusRank outperforms LatticeRAG by 2.9 points."
+  },
+  {
+    "id": "P22",
+    "title": "Thimble: Parameter-efficient Linkers for Biomedical Ontologies",
+    "year": 2023,
+    "venue": "Workshop on Biomedical Text Mining 2023",
+    "authors": [
+      {"name": "Hana Kowalczyk", "affiliation": "Tamsin College"},
+      {"name": "Amara Nwosu", "affiliation": "Kestrel Institute of Technology"}
+    ],
+    "abstract": "Linkers for biomedical text are expensive to adapt to new ontologies. We propose Thimble, a parameter-efficient model that trains fewer than 1% of the weights for entity linking. Thimble builds on GlyphBERT and adds lightweight ontology adapters. Thimble is evaluated on MedLinkQA, where it matches full fine-tuning accuracy."
+  },
+  {
+    "id": "P23",
+    "title": "Vesper: Evidence Retrieval for Chemistry Claims",
+    "year": 2024,
+    "venue": "Proceedings of SciReason 2024",
+    "authors": [
+      {"name": "Yusuf Demir", "affiliation": "Halden Research Laboratory"},
+      {"name": "Tomasz Wierzbicki", "affiliation": "Marisol Institute for Data Science"}
+    ],
+    "abstract": "Claims in chemistry papers are difficult to check without locating precise experimental evidence. We propose Vesper, an evidence retriever for scientific claim verification that indexes reaction conditions alongside text. We evaluate Vesper on ChemReason, where it raises evidence recall by 11 points. Vesper outperforms MERIDIAN on chemistry claims."
+  },
+  {
+    "id": "P24",
+    "title": "Graph-based Retrieval for Scientific Question Answering: A Survey",
+    "year": 2024,
+    "venue": "Scholarly AI Review",
+    "authors": [
+      {"name": "Grace Whitfield", "affiliation": "University of Northmere"},
+      {"name": "Daniel Achterberg", "affiliation": "Ardent Labs"}
+    ],
+    "abstract": "Graph-structured retrieval has become a popular strategy for multi-hop question answering over scientific corpora. This survey organises existing approaches into entity-centric, path-centric, and passage-graph families, using HELIX, PathWeaver, and LatticeRAG as representative systems. We summarise reported results on SciHopQA and MedLinkQA and discuss open problems including evaluation leakage and graph construction cost."
+  },
+  {
+    "id": "P25",
+    "title": "Revisiting Dense Retrieval for Biomedical Question Answering",
+    "year": 2023,
+    "venue": "Workshop on Biomedical Text Mining 2023",
+    "authors": [
+      {"name": "Aiko Mori", "affiliation": "Tamsin College"},
+      {"name": "Priya Raman", "affiliation": "Corran AI Institute"}
+    ],
+    "abstract": "Dense retrievers trained on general scientific text are often assumed to transfer to biomedicine. We revisit this assumption by evaluating TERN on MedLinkQA without domain adaptation. We find that TERN loses 14 points of recall relative to its in-domain performance, and that most errors stem from unresolved gene and drug mentions. We recommend pairing dense retrievers with explicit linking components."
+  },
+  {
+    "id": "P26",
+    "title": "Cross-lingual Citation Recommendation with Layered Graph Networks",
+    "year": 2024,
+    "venue": "Proceedings of SciKDD 2024",
+    "authors": [
+      {"name": "Mei Tanaka", "affiliation": "Halden Research Laboratory"},
+      {"name": "Kenji Tanaka", "affiliation": "Vireo Polytechnic University"}
+    ],
+    "abstract": "Citation recommendation tools largely ignore non-English scholarship. We adapt StrataNet to a cross-lingual setting by aligning field strata across languages. We evaluate the adapted StrataNet on LexiCite citation contexts translated into four languages and show that layered propagation remains effective."
+  },
+  {
+    "id": "P27",
+    "title": "Distilling Hierarchical Retrievers for Chemistry Question Answering",
+    "year": 2024,
+    "venue": "Workshop on Efficient Scholarly NLP 2024",
+    "authors": [
+      {"name": "Mateo Ruiz", "affiliation": "Kestrel Institute of Technology"},
+      {"name": "Jonas Brandt", "affiliation": "Ardent Labs"}
+    ],
+    "abstract": "Graph-based retrievers are costly to deploy in specialised domains. We distil HELIX into a compact student retriever and evaluate HELIX and the student on ChemReason. The distilled model retains 94% of the teacher's accuracy at one fifth of the latency, suggesting that hierarchical entity structure transfers well to chemistry."
+  },
+  {
+    "id": "P28",
+    "title": "A Controlled Comparison of Retrievers on Reasoning-heavy Science Benchmarks",
+    "year": 2024,
+    "venue": "Workshop on Efficient Scholarly NLP 2024",
+    "authors": [
+      {"name": "Elena Petrova", "affiliation": "Marisol Institute for Data Science"},
+      {"name": "Clara Montenegro", "affiliation": "Vireo Polytechnic University"}
+    ],
+    "abstract": "We present a controlled comparison of retrieval systems on two reasoning-heavy scientific benchmarks. Borealis is evaluated on ChemReason and OrbitQA under identical budgets. KilnFormer outperforms Borealis on both, but Borealis remains competitive on short questions."
+  },
+  {
+    "id": "P29",
+    "title": "Verifying Claims Along Long Citation Chains",
+    "year": 2024,
+    "venue": "Proceedings of SciReason 2024",
+    "authors": [
+      {"name": "Sofia Lindqvist", "affiliation": "University of Northmere"},
+      {"name": "Tomasz Wierzbicki", "affiliation": "Marisol Institute for Data Science"}
+    ],
+    "abstract": "Long citation chains make claim verification brittle. We compare MERIDIAN and Vesper on PaperTrail and analyse failure modes by chain length. Vesper outperforms MERIDIAN on chains longer than three hops, while MERIDIAN is more robust to paraphrased claims."
+  },
+  {
+    "id": "P30",
+    "title": "Automatic Related-Work Generation with Cluster Overviews",
+    "year": 2024,
+    "venue": "Proceedings of SciNLP 2024",
+    "authors": [
+      {"name": "Ibrahim Sall", "affiliation": "Corran AI Institute"},
+      {"name": "Grace Whitfield", "affiliation": "University of Northmere"}
+    ],
+    "abstract": "Writing related-work sections is time-consuming. We apply QuillNet to generate related-work paragraphs conditioned on a citing paper and its references. QuillNet is evaluated on CiteGraph-1M citation contexts and compared with retrieval-only baselines for summarization quality."
+  }
+]
